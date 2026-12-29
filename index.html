@@ -40,6 +40,11 @@
   .news dt { font-weight:bold; }
   .news dd { margin:0; }
   .pubs li { margin-bottom:14px; }
+  .gallery { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:16px; }
+  .gallery figure { margin:0; }
+  .gallery img { width:100%; height:170px; object-fit:cover; border-radius:6px; display:block; }
+  .gallery figcaption { color:var(--muted); font-size:15px; margin-top:6px; }
+  .video { width:100%; aspect-ratio:16/9; border:0; border-radius:6px; display:block; }
   footer { text-align:center; padding:24px; }
   @media (max-width:860px) { .page { grid-template-columns:minmax(0,1fr); gap:12px; } header { position:static; } }
 </style>
@@ -53,6 +58,7 @@
     <a href="#news">News</a>
     <a href="#publications">Publications</a>
     <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
     <a href="cv.pdf">CV</a>
     <button id="theme" type="button">Dark mode</button>
   </nav>
@@ -71,10 +77,10 @@
 
     <!-- LINKS: replace each address -->
     <div class="links">
-      <a href="smsaifullah.arman@ucf.com">Email</a>
-      <a href="https://scholar.google.com/">Google Scholar</a>
-      <a href="www.linkedin.com/in/sm-arman">LinkedIn</a>
-      <a href="https://github.com/">GitHub</a>
+      <a href="mailto:smsaifullah.arman@ucf.edu">Email</a>
+      <a href="https://scholar.google.com/citations?user=3WxzkToAAAAJ&amp;hl=en">Google Scholar</a>
+      <a href="https://www.linkedin.com/in/sm-arman/">LinkedIn</a>
+      <a href="https://github.com/saifarman17">GitHub</a>
     </div>
 
     <!-- TIMELINE: copy one <li> block to add an entry -->
@@ -82,44 +88,60 @@
       <li><h3>Dey Power Electronics Lab, UCF</h3>
         <div class="muted">Graduate Research Assistant<br>Jan 2026 – Present</div></li>
       <li><h3>University of Central Florida</h3>
-        <div class="muted">Ph.D. in Electrical Engineering<br>Aug 2024 – Present</div></li>
-      <li><h3>BSRM and KY Steel, Bangladesh</h3>
-        <div class="muted">Production Engineer<br>[Add dates]</div></li>
+        <div class="muted">Ph.D. in Electrical Engineering<br>Jan 2026 – Present</div></li>
+      <li><h3>BSRM, Bangladesh</h3>
+        <div class="muted">Production Engineer<br>Nov 2022 – Aug 2023</div></li>
+      <li><h3>KY Steel Mills, Bangladesh</h3>
+        <div class="muted">Assistant Engineer, Mechanical R&amp;D<br>Feb 2022 – Nov 2022</div></li>
       <li><h3>CUET, Bangladesh</h3>
-        <div class="muted">B.Sc. in Mechatronics and Industrial Engineering<br>2021</div></li>
+        <div class="muted">B.Sc. in Mechatronics and Industrial Engineering<br>Feb 2016 – May 2021</div></li>
     </ul>
   </aside>
 
   <!-- RIGHT: MAIN CONTENT -->
   <main>
     <section id="about">
-      <p class="intro">I am a Ph.D. student in Electrical Engineering at the University of Central Florida and a Graduate Research Assistant in the Dey Power Electronics Lab. </p>
+      <p class="intro">I am a Ph.D. student in Electrical Engineering at the University of Central Florida and a Graduate Research Assistant in the Dey Power Electronics Lab. I design, model and test high-frequency power converters, from GaN hardware and magnetics to digital control.</p>
 
       <h2>Research</h2>
-      <div class="topic"><h3>Power electronics</h3><p>[Describe your converter work in one sentence.]</p></div>
-    
+      <div class="topic"><h3>Multiport DC-DC converters</h3><p>Triple-active-bridge converters with passive port networks that decouple or isolate power flow, aimed at space power systems.</p></div>
+      <div class="topic"><h3>Piezoelectric-transformer converters</h3><p>Multi-MHz isolated DC-DC conversion that uses a piezoelectric transformer.</p></div>
+      <div class="topic"><h3>Modeling and digital control</h3><p>Frequency-domain converter models for soft switching and lower losses, with closed-loop control on TI C2000 microcontrollers.</p></div>
     </section>
 
     <section id="news">
       <h2>News</h2>
       <!-- NEWS: newest first; copy a dt + dd pair to add one -->
       <dl class="news">
-        <dt>Jan 2026</dt><dd>Joined the Dey Power Electronics Lab as a Graduate Research Assistant.</dd>
-        <dt>Aug 2024</dt><dd>Started my Ph.D. in Electrical Engineering at UCF.</dd>
+        <dt>2026</dt><dd>Paper on a triple-active-bridge converter accepted at the IEEE Applied Power Electronics Conference (APEC).</dd>
+        <dt>2026</dt><dd>Paper on modeling a piezoelectric-transformer-based converter in IEEE ECCE 2026.</dd>
+        <dt>Jan 2026</dt><dd>Started my Ph.D. at UCF and joined the Dey Power Electronics Lab.</dd>
       </dl>
     </section>
 
     <section id="publications">
       <h2>Publications</h2>
+      <!-- Add author names and a link to each paper when available -->
       <ol class="pubs">
-        <li><strong>[Paper title]</strong><br>[Authors]. <em>[Venue]</em>, [Year]. <a href="#publications">PDF</a></li>
+        <li><strong>Triple-active-bridge converter with an L2C–LL port network</strong><br><em>IEEE Applied Power Electronics Conference (APEC)</em>, accepted.</li>
+        <li><strong>Modeling of a piezoelectric-transformer-based isolated DC-DC converter</strong><br><em>IEEE ECCE</em>, 2026.</li>
       </ol>
     </section>
 
     <section id="projects">
       <h2>Projects</h2>
-      <div class="topic"><h3>[Project name]</h3><p>[What you built, the tools you used, and the result.]</p></div>
+      <div class="topic"><h3>Frequency-selective triple-active-bridge converter</h3><p>A 3 kW three-port prototype for a space station bus (160/120/28 V). Its L2C–LL network decouples the ports at 500 kHz and isolates a port at 350 kHz, with measured efficiencies of 96% and 95%.</p></div>
+      <div class="topic"><h3>Multi-MHz piezoelectric-transformer converter</h3><p>A 20 W, 1.83 MHz GaN full-bridge prototype with a fabricated LiNbO<sub>3</sub> transformer, built with the Dynamic Microsystems Lab at UCF. It reaches 95.8% peak efficiency with zero-voltage switching in both bridges.</p></div>
     </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="topic"><h3>Lab instruments</h3><p>OMICRON Bode 100, Keysight E4980A LCR meter, 4292A impedance analyzer, Tektronix MSO5 oscilloscope, Yokogawa WT1800E power analyzer</p></div>
+      <div class="topic"><h3>Simulation</h3><p>ANSYS Maxwell, PLECS, LTspice, PSIM, MATLAB/Simulink</p></div>
+      <div class="topic"><h3>Hardware</h3><p>Altium Designer, GaN converter prototyping, magnetics design and fabrication, SolidWorks</p></div>
+      <div class="topic"><h3>Programming</h3><p>Python (NumPy, Pandas, Matplotlib, PyTorch, scikit-learn, OpenCV), embedded C (TI C2000)</p></div>
+    </section>
+    <!-- GALLERY: hidden until you upload photos. Delete this line and the "END GALLERY" line to show it.
     <section id="gallery">
   <h2>Gallery</h2>
   <div class="gallery">
@@ -136,6 +158,7 @@
   <h2>Video</h2>
   <iframe class="video" src="https://www.youtube.com/embed/VIDEO_ID" title="Video title" allowfullscreen></iframe>
 </section>
+    END GALLERY -->
   </main>
 </div>
 
