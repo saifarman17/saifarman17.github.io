@@ -1,22 +1,140 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>S M Saifullah Arman</title>
-  <style>
-    body { max-width: 700px; margin: 40px auto; padding: 0 20px;
-           font-family: Arial, sans-serif; line-height: 1.6; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S M Saifullah Arman</title>
+<meta name="description" content="S M Saifullah Arman, Ph.D. student in Electrical Engineering at the University of Central Florida.">
+<style>
+  /* COLORS: change --accent to recolor the whole site */
+  :root { --bg:#f6f7f5; --card:#ffffff; --text:#1d2521; --muted:#5b6660; --line:#d9dfda; --accent:#0b6b57; --soft:#e4efeb; }
+  [data-theme="dark"] { --bg:#131816; --card:#1b2220; --text:#e6ebe8; --muted:#a0aca6; --line:#303a36; --accent:#6fcdb4; --soft:#20302b; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:80px; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.65 Georgia, "Times New Roman", serif; }
+  a { color:var(--accent); text-underline-offset:3px; }
+  header { position:sticky; top:0; z-index:1; background:var(--bg); border-bottom:1px solid var(--line); }
+  .bar { max-width:1160px; margin:auto; padding:12px 20px; display:flex; flex-wrap:wrap; gap:8px 24px; align-items:center; }
+  .bar strong { margin-right:auto; }
+  .bar a { color:var(--text); text-decoration:none; }
+  .bar a:hover { color:var(--accent); }
+  button { font:inherit; font-size:15px; color:var(--text); background:var(--card); border:1px solid var(--line); border-radius:6px; padding:4px 12px; cursor:pointer; }
+  .page { max-width:1160px; margin:36px auto; padding:0 20px; display:grid; grid-template-columns:350px minmax(0,1fr); gap:44px; align-items:start; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:24px; }
+  .photo { width:130px; height:130px; border-radius:50%; object-fit:cover; background:var(--soft); color:var(--accent); display:grid; place-items:center; font-size:36px; }
+  h1 { font-size:27px; line-height:1.25; margin:16px 0 4px; }
+  h2 { font-size:25px; margin:40px 0 12px; }
+  h3 { font-size:18px; margin:0; }
+  p { margin:0 0 14px; }
+  .muted { color:var(--muted); font-size:15.5px; }
+  .links { display:flex; flex-wrap:wrap; gap:4px 16px; margin:12px 0 24px; }
+  .timeline { list-style:none; margin:0; padding:0 0 0 18px; border-left:2px solid var(--line); }
+  .timeline li { position:relative; padding-bottom:20px; }
+  .timeline li:last-child { padding-bottom:0; }
+  .timeline li::before { content:""; position:absolute; left:-24px; top:9px; width:10px; height:10px; border-radius:50%; background:var(--accent); }
+  .intro { font-size:19px; }
+  .topic { margin-bottom:16px; }
+  .topic p { margin:0; }
+  .news { display:grid; grid-template-columns:110px minmax(0,1fr); gap:10px 18px; margin:0; }
+  .news dt { font-weight:bold; }
+  .news dd { margin:0; }
+  .pubs li { margin-bottom:14px; }
+  footer { text-align:center; padding:24px; }
+  @media (max-width:860px) { .page { grid-template-columns:minmax(0,1fr); gap:12px; } header { position:static; } }
+</style>
 </head>
 <body>
-  <h1>S M Saifullah Arman</h1>
-  <p>Ph.D. student in Electrical Engineering, University of Central Florida</p>
-  <h2>Research</h2>
-  <p>Write two or three sentences about your work here.</p>
-  <h2>Publications</h2>
-  <ul><li>Add a paper here</li></ul>
-  <h2>Contact</h2>
-  <p><a href="mailto:you@example.com">you@example.com</a></p>
+
+<header>
+  <nav class="bar">
+    <strong>Saifullah Arman</strong>
+    <a href="#about">About</a>
+    <a href="#news">News</a>
+    <a href="#publications">Publications</a>
+    <a href="#projects">Projects</a>
+    <a href="cv.pdf">CV</a>
+    <button id="theme" type="button">Dark mode</button>
+  </nav>
+</header>
+
+<div class="page">
+
+  <!-- LEFT: PROFILE CARD -->
+  <aside class="card">
+    <!-- PHOTO: upload photo.jpg, then replace the next line with:
+         <img class="photo" src="photo.jpg" alt="S M Saifullah Arman"> -->
+    <div class="photo" aria-hidden="true">SA</div>
+
+    <h1>S M Saifullah Arman</h1>
+    <div class="muted">Ph.D. student, Electrical Engineering<br>University of Central Florida</div>
+
+    <!-- LINKS: replace each address -->
+    <div class="links">
+      <a href="mailto:you@example.com">Email</a>
+      <a href="https://scholar.google.com/">Google Scholar</a>
+      <a href="https://www.linkedin.com/">LinkedIn</a>
+      <a href="https://github.com/">GitHub</a>
+    </div>
+
+    <!-- TIMELINE: copy one <li> block to add an entry -->
+    <ul class="timeline">
+      <li><h3>Dey Power Electronics Lab, UCF</h3>
+        <div class="muted">Graduate Research Assistant<br>Jan 2026 – Present</div></li>
+      <li><h3>University of Central Florida</h3>
+        <div class="muted">Ph.D. in Electrical Engineering<br>Aug 2024 – Present</div></li>
+      <li><h3>BSRM and KY Steel, Bangladesh</h3>
+        <div class="muted">Production Engineer<br>[Add dates]</div></li>
+      <li><h3>CUET, Bangladesh</h3>
+        <div class="muted">B.Sc. in Mechatronics and Industrial Engineering<br>2021</div></li>
+    </ul>
+  </aside>
+
+  <!-- RIGHT: MAIN CONTENT -->
+  <main>
+    <section id="about">
+      <p class="intro">I am a Ph.D. student in Electrical Engineering at the University of Central Florida and a Graduate Research Assistant in the Dey Power Electronics Lab. [Add one or two sentences on the problem you work on and why it matters.]</p>
+
+      <h2>Research</h2>
+      <div class="topic"><h3>Power electronics</h3><p>[Describe your converter work in one sentence.]</p></div>
+      <div class="topic"><h3>MEMS and NEMS resonators</h3><p>[Describe your resonator work in one sentence.]</p></div>
+    </section>
+
+    <section id="news">
+      <h2>News</h2>
+      <!-- NEWS: newest first; copy a dt + dd pair to add one -->
+      <dl class="news">
+        <dt>Jan 2026</dt><dd>Joined the Dey Power Electronics Lab as a Graduate Research Assistant.</dd>
+        <dt>Aug 2024</dt><dd>Started my Ph.D. in Electrical Engineering at UCF.</dd>
+      </dl>
+    </section>
+
+    <section id="publications">
+      <h2>Publications</h2>
+      <ol class="pubs">
+        <li><strong>[Paper title]</strong><br>[Authors]. <em>[Venue]</em>, [Year]. <a href="#publications">PDF</a></li>
+      </ol>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="topic"><h3>[Project name]</h3><p>[What you built, the tools you used, and the result.]</p></div>
+    </section>
+  </main>
+</div>
+
+<footer class="muted">© 2026 S M Saifullah Arman</footer>
+
+<script>
+  const root = document.documentElement, btn = document.getElementById('theme');
+  function setTheme(t) {
+    root.dataset.theme = t;
+    btn.textContent = t === 'dark' ? 'Light mode' : 'Dark mode';
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  }
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  btn.onclick = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+</script>
 </body>
 </html>
