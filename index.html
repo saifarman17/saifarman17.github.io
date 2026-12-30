@@ -1,83 +1,319 @@
 <!DOCTYPE html>
+<!--
+  ============================================================
+  HOW THIS FILE IS ORGANIZED
+  Press Cmd + F and search for a part name, e.g. "PART 7"
+  ============================================================
+
+  STYLE (colors, fonts, sizes)
+    STYLE A   Colors
+    STYLE B   Whole page: font and text size
+    STYLE C   Top menu
+    STYLE D   Page layout and profile card
+    STYLE E   Timeline
+    STYLE F   Main content
+    STYLE G   Gallery and video
+    STYLE H   Footer and phone screens
+
+  CONTENT (the text people see)
+    PART 1    Top menu
+    PART 2    Photo and name
+    PART 3    Profile links
+    PART 4    Timeline
+    PART 5    About
+    PART 6    Research
+    PART 7    News
+    PART 8    Publications
+    PART 9    Projects
+    PART 10   Skills
+    PART 11   Lab building experience
+    PART 12   Gallery and video (hidden)
+    PART 13   Footer
+    PART 14   Dark mode button (do not edit)
+-->
 <html lang="en">
+
+
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Browser tab title, and the description search engines show -->
 <title>S M Saifullah Arman</title>
 <meta name="description" content="S M Saifullah Arman, Ph.D. student in Electrical Engineering at the University of Central Florida.">
+
+
 <style>
-  
-  
-  /* COLORS: change --accent to recolor the whole site */
-  :root { --bg:#f6f7f5; --card:#ffffff; --text:#1d2521; --muted:#5b6660; --line:#d9dfda; --accent:#0b6b57; --soft:#e4efeb; }
-  [data-theme="dark"] { --bg:#131816; --card:#1b2220; --text:#e6ebe8; --muted:#a0aca6; --line:#303a36; --accent:#6fcdb4; --soft:#20302b; }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; scroll-padding-top:80px; }
-  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.65 Georgia, "Times New Roman", serif; }
-  a { color:var(--accent); text-underline-offset:3px; }
-  header { position:sticky; top:0; z-index:1; background:var(--bg); border-bottom:1px solid var(--line); }
-  .bar { max-width:1160px; margin:auto; padding:12px 20px; display:flex; flex-wrap:wrap; gap:8px 24px; align-items:center; }
-  .bar strong { margin-right:auto; }
-  .bar a { color:var(--text); text-decoration:none; }
-  .bar a:hover { color:var(--accent); }
-  button { font:inherit; font-size:15px; color:var(--text); background:var(--card); border:1px solid var(--line); border-radius:6px; padding:4px 12px; cursor:pointer; }
-  .page { max-width:1160px; margin:36px auto; padding:0 20px; display:grid; grid-template-columns:350px minmax(0,1fr); gap:44px; align-items:start; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:24px; }
-  .photo { width:130px; height:130px; border-radius:50%; object-fit:cover; background:var(--soft); color:var(--accent); display:grid; place-items:center; font-size:36px; }
-  h1 { font-size:27px; line-height:1.25; margin:16px 0 4px; }
-  h2 { font-size:25px; margin:40px 0 12px; }
-  h3 { font-size:18px; margin:0; }
-  p { margin:0 0 14px; }
-  .muted { color:var(--muted); font-size:15.5px; }
-  .links { display:flex; flex-wrap:wrap; gap:4px 16px; margin:12px 0 24px; }
-  .timeline { list-style:none; margin:0; padding:0 0 0 18px; border-left:2px solid var(--line); }
-  .timeline li { position:relative; padding-bottom:20px; }
-  .timeline li:last-child { padding-bottom:0; }
-  .timeline li::before { content:""; position:absolute; left:-24px; top:9px; width:10px; height:10px; border-radius:50%; background:var(--accent); }
-  .intro { font-size:19px; }
-  .topic { margin-bottom:16px; }
-  .topic p { margin:0; }
-  .news { display:grid; grid-template-columns:110px minmax(0,1fr); gap:10px 18px; margin:0; }
-  .news dt { font-weight:bold; }
-  .news dd { margin:0; }
-  .pubs li { margin-bottom:14px; }
-  .gallery { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:16px; }
-  .gallery figure { margin:0; }
-  .gallery img { width:100%; height:170px; object-fit:cover; border-radius:6px; display:block; }
-  .gallery figcaption { color:var(--muted); font-size:15px; margin-top:6px; }
-  .video { width:100%; aspect-ratio:16/9; border:0; border-radius:6px; display:block; }
-  footer { text-align:center; padding:24px; }
-  @media (max-width:860px) { .page { grid-template-columns:minmax(0,1fr); gap:12px; } header { position:static; } }
+
+  /* ==================== STYLE A: COLORS ==================== */
+
+  /* Light mode */
+  :root {
+    --bg:     #f6f7f5;   /* page background */
+    --card:   #ffffff;   /* profile card background */
+    --text:   #1d2521;   /* main text */
+    --muted:  #5b6660;   /* gray text */
+    --line:   #d9dfda;   /* borders */
+    --accent: #0b6b57;   /* MAIN COLOR: links and dots */
+    --soft:   #e4efeb;   /* photo circle background */
+  }
+
+  /* Dark mode */
+  [data-theme="dark"] {
+    --bg:     #131816;
+    --card:   #1b2220;
+    --text:   #e6ebe8;
+    --muted:  #a0aca6;
+    --line:   #303a36;
+    --accent: #6fcdb4;   /* MAIN COLOR in dark mode */
+    --soft:   #20302b;
+  }
+
+
+  /* ==================== STYLE B: WHOLE PAGE ==================== */
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;   /* FONT */
+    font-size: 17px;                                  /* TEXT SIZE */
+    line-height: 1.65;
+  }
+
+  h1 { font-size: 27px; line-height: 1.25; margin: 16px 0 4px; }   /* your name */
+  h2 { font-size: 25px; margin: 40px 0 12px; }                     /* section titles */
+  h3 { font-size: 18px; margin: 0; }                               /* item titles */
+  p  { margin: 0 0 14px; }
+  a  { color: var(--accent); text-underline-offset: 3px; }
+
+  .muted { color: var(--muted); font-size: 15.5px; }
+
+
+  /* ==================== STYLE C: TOP MENU ==================== */
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bar {
+    max-width: 1160px;
+    margin: auto;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    align-items: center;
+  }
+
+  .bar strong  { margin-right: auto; }
+  .bar a       { color: var(--text); text-decoration: none; }
+  .bar a:hover { color: var(--accent); }
+
+  button {
+    font: inherit;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 4px 12px;
+    cursor: pointer;
+  }
+
+
+  /* ==================== STYLE D: LAYOUT AND PROFILE CARD ==================== */
+
+  .page {
+    max-width: 1160px;
+    margin: 36px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 350px minmax(0, 1fr);   /* 350px = LEFT CARD WIDTH */
+    gap: 44px;
+    align-items: start;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 24px;
+  }
+
+  .photo {
+    width: 130px;    /* PHOTO SIZE: keep width and height equal */
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--soft);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    font-size: 36px;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 12px 0 24px;
+  }
+
+
+  /* ==================== STYLE E: TIMELINE ==================== */
+
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 18px;
+    border-left: 2px solid var(--line);
+  }
+
+  .timeline li            { position: relative; padding-bottom: 20px; }
+  .timeline li:last-child { padding-bottom: 0; }
+
+  /* The round dots */
+  .timeline li::before {
+    content: "";
+    position: absolute;
+    left: -24px;
+    top: 9px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+
+  /* ==================== STYLE F: MAIN CONTENT ==================== */
+
+  /* About */
+  .intro { font-size: 19px; }
+
+  /* Research, Projects, Skills, Lab building */
+  .topic   { margin-bottom: 16px; }
+  .topic p { margin: 0; }
+
+  /* News */
+  .news {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);   /* 110px = date column */
+    gap: 10px 18px;
+    margin: 0;
+  }
+  .news dt { font-weight: bold; }
+  .news dd { margin: 0; }
+
+  /* Publications */
+  .pubs li { margin-bottom: 14px; }
+
+
+  /* ==================== STYLE G: GALLERY AND VIDEO ==================== */
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .gallery figure { margin: 0; }
+
+  .gallery img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+  }
+
+  .gallery figcaption { color: var(--muted); font-size: 15px; margin-top: 6px; }
+
+  .video {
+    width: 100%;
+    aspect-ratio: 16/9;
+    border: 0;
+    border-radius: 6px;
+    display: block;
+  }
+
+
+  /* ==================== STYLE H: FOOTER AND PHONE SCREENS ==================== */
+
+  footer { text-align: center; padding: 24px; }
+
+  /* On narrow screens, stack the two columns */
+  @media (max-width: 860px) {
+    .page  { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    header { position: static; }
+  }
+
 </style>
 </head>
+
+
 <body>
 
+
+<!-- ============================================================
+     PART 1: TOP MENU
+     The word after # must match the id="..." of a section below
+     ============================================================ -->
 <header>
   <nav class="bar">
+
     <strong>S M Saifullah Arman</strong>
+
     <a href="#about">About</a>
     <a href="#news">News</a>
     <a href="#publications">Publications</a>
     <a href="#projects">Projects</a>
     <a href="#skills">Skills</a>
-    <a href="#skills">Lab Building Experiences</a>
+    <a href="#lab-building">Lab Building</a>
     <a href="cv.pdf">CV</a>
+
     <button id="theme" type="button">Dark mode</button>
+
   </nav>
 </header>
 
+
 <div class="page">
 
-  <!-- LEFT: PROFILE CARD -->
+
+  <!-- ########################################################
+       LEFT COLUMN: PROFILE CARD
+       ######################################################## -->
   <aside class="card">
-    <!-- PHOTO: upload photo.jpg, then replace the next line with:
+
+
+    <!-- ==================== PART 2: PHOTO AND NAME ==================== -->
+
+    <!-- To use a photo: upload photo.jpg, then replace the "SA" line with:
          <img class="photo" src="photo.jpg" alt="S M Saifullah Arman"> -->
     <div class="photo" aria-hidden="true">SA</div>
 
     <h1>S M Saifullah Arman</h1>
-    <div class="muted">Ph.D. student, Electrical Engineering<br>University of Central Florida</div>
 
-    <!-- LINKS: replace each address -->
+    <div class="muted">
+      Ph.D. student, Electrical Engineering<br>
+      University of Central Florida
+    </div>
+
+
+    <!-- ==================== PART 3: PROFILE LINKS ==================== -->
+
     <div class="links">
       <a href="mailto:smsaifullah.arman@ucf.edu">Email</a>
       <a href="https://scholar.google.com/citations?user=3WxzkToAAAAJ&amp;hl=en">Google Scholar</a>
@@ -85,103 +321,287 @@
       <a href="https://github.com/saifarman17">GitHub</a>
     </div>
 
-    <!-- TIMELINE: copy one <li> block to add an entry -->
+
+    <!-- ==================== PART 4: TIMELINE ====================
+         To add an entry, copy one block from <li> to </li> -->
+
     <ul class="timeline">
-      <li><h3>Dey Power Electronics Lab, UCF</h3>
-        <div class="muted">Graduate Research Assistant<br>Jan 2026 – Present</div></li>
-      <li><h3>University of Central Florida</h3>
-        <div class="muted">Ph.D. in Electrical Engineering<br>Jan 2026 – Present</div></li>
-      <li><h3>BSRM, Bangladesh</h3>
-        <div class="muted">Production Engineer<br>Nov 2022 – Aug 2023</div></li>
-      <li><h3>KY Steel Mills, Bangladesh</h3>
-        <div class="muted">Assistant Engineer, Mechanical R&amp;D<br>Feb 2022 – Nov 2022</div></li>
-      <li><h3>CUET, Bangladesh</h3>
-        <div class="muted">B.Sc. in Mechatronics and Industrial Engineering<br>Feb 2016 – May 2021</div></li>
+
+      <!-- Dey Lab -->
+      <li>
+        <h3>Dey Power Electronics Lab, UCF</h3>
+        <div class="muted">
+          Graduate Research Assistant<br>
+          Jan 2026 – Present
+        </div>
+      </li>
+
+      <!-- UCF -->
+      <li>
+        <h3>University of Central Florida</h3>
+        <div class="muted">
+          Ph.D. in Electrical Engineering<br>
+          Jan 2026 – Present
+        </div>
+      </li>
+
+      <!-- BSRM -->
+      <li>
+        <h3>BSRM, Bangladesh</h3>
+        <div class="muted">
+          Production Engineer<br>
+          Nov 2022 – Aug 2023
+        </div>
+      </li>
+
+      <!-- KY Steel -->
+      <li>
+        <h3>KY Steel Mills, Bangladesh</h3>
+        <div class="muted">
+          Assistant Engineer, Mechanical R&amp;D<br>
+          Feb 2022 – Nov 2022
+        </div>
+      </li>
+
+      <!-- CUET -->
+      <li>
+        <h3>CUET, Bangladesh</h3>
+        <div class="muted">
+          B.Sc. in Mechatronics and Industrial Engineering<br>
+          Feb 2016 – May 2021
+        </div>
+      </li>
+
     </ul>
+
+
   </aside>
+  <!-- END OF LEFT COLUMN -->
 
-  <!-- RIGHT: MAIN CONTENT -->
+
+
+  <!-- ########################################################
+       RIGHT COLUMN: MAIN CONTENT
+       ######################################################## -->
   <main>
-    <section id="about">
-      <p class="intro">I am a Ph.D. student in Electrical Engineering at the University of Central Florida and a Graduate Research Assistant in the Dey Power Electronics Lab. I design, model and test high-frequency power converters, from GaN hardware and magnetics to digital control.</p>
 
-      <h2>Research</h2>
-      <div class="topic"><h3>Multiport DC-DC converters</h3><p>Triple-active-bridge converters with passive port networks that decouple or isolate power flow, aimed at space power systems.</p></div>
-      <div class="topic"><h3>Piezoelectric-transformer converters</h3><p>Multi-MHz isolated DC-DC conversion that uses a piezoelectric transformer.</p></div>
-      <div class="topic"><h3>Modeling and digital control</h3><p>Frequency-domain converter models for soft switching and lower losses, with closed-loop control on TI C2000 microcontrollers.</p></div>
+
+    <!-- ==================== PART 5: ABOUT ==================== -->
+
+    <section id="about">
+
+      <p class="intro">
+        I am a Ph.D. student in Electrical Engineering at the University of Central Florida
+        and a Graduate Research Assistant in the Dey Power Electronics Lab.
+        I design, model and test high-frequency power converters, from GaN hardware and
+        magnetics to digital control.
+      </p>
+
     </section>
+
+
+    <!-- ==================== PART 6: RESEARCH ====================
+         To add a topic, copy one <div class="topic"> ... </div> block -->
+
+    <section id="research">
+      <h2>Research</h2>
+
+      <!-- Topic 1 -->
+      <div class="topic">
+        <h3>Multiport DC-DC converters</h3>
+        <p>Triple-active-bridge converters with passive port networks that decouple or isolate power flow, aimed at space power systems.</p>
+      </div>
+
+      <!-- Topic 2 -->
+      <div class="topic">
+        <h3>Piezoelectric-transformer converters</h3>
+        <p>Multi-MHz isolated DC-DC conversion that uses a piezoelectric transformer.</p>
+      </div>
+
+      <!-- Topic 3 -->
+      <div class="topic">
+        <h3>Modeling and digital control</h3>
+        <p>Frequency-domain converter models for soft switching and lower losses, with closed-loop control on TI C2000 microcontrollers.</p>
+      </div>
+
+    </section>
+
+
+    <!-- ==================== PART 7: NEWS ====================
+         Newest first. To add news, copy one <dt> line and its <dd> line -->
 
     <section id="news">
       <h2>News</h2>
-      <!-- NEWS: newest first; copy a dt + dd pair to add one -->
+
       <dl class="news">
-        <dt>2026</dt><dd>Paper on a triple-active-bridge converter accepted at the IEEE Applied Power Electronics Conference (APEC).</dd>
-        <dt>2026</dt><dd>Paper on modeling a piezoelectric-transformer-based converter in IEEE ECCE 2026.</dd>
-        <dt>Jan 2026</dt><dd>Started my Ph.D. at UCF and joined the Dey Power Electronics Lab.</dd>
+
+        <dt>2026</dt>
+        <dd>Paper on a triple-active-bridge converter accepted at the IEEE Applied Power Electronics Conference (APEC).</dd>
+
+        <dt>2026</dt>
+        <dd>Paper on modeling a piezoelectric-transformer-based converter in IEEE ECCE 2026.</dd>
+
+        <dt>Jan 2026</dt>
+        <dd>Started my Ph.D. at UCF and joined the Dey Power Electronics Lab.</dd>
+
       </dl>
     </section>
 
+
+    <!-- ==================== PART 8: PUBLICATIONS ====================
+         To add a paper, copy one block from <li> to </li>.
+         Add author names and a link to each paper when available -->
+
     <section id="publications">
       <h2>Publications</h2>
-      <!-- Add author names and a link to each paper when available -->
+
       <ol class="pubs">
-        <li><strong>Triple-active-bridge converter with an L2C–LL port network</strong><br><em>IEEE Applied Power Electronics Conference (APEC)</em>, accepted.</li>
-        <li><strong>Modeling of a piezoelectric-transformer-based isolated DC-DC converter</strong><br><em>IEEE ECCE</em>, 2026.</li>
+
+        <!-- Paper 1 -->
+        <li>
+          <strong>Triple-active-bridge converter with an L2C–LL port network</strong><br>
+          <em>IEEE Applied Power Electronics Conference (APEC)</em>, accepted.
+        </li>
+
+        <!-- Paper 2 -->
+        <li>
+          <strong>Modeling of a piezoelectric-transformer-based isolated DC-DC converter</strong><br>
+          <em>IEEE ECCE</em>, 2026.
+        </li>
+
       </ol>
     </section>
 
+
+    <!-- ==================== PART 9: PROJECTS ====================
+         To add a project, copy one <div class="topic"> ... </div> block -->
+
     <section id="projects">
       <h2>Projects</h2>
-      <div class="topic"><h3>Frequency-selective triple-active-bridge converter</h3><p>A 3 kW three-port prototype for a space station bus (160/120/28 V). Its L2C–LL network decouples the ports at 500 kHz and isolates a port at 350 kHz, with measured efficiencies of 96% and 95%.</p></div>
-      <div class="topic"><h3>Multi-MHz piezoelectric-transformer converter</h3><p>A 20 W, 1.83 MHz GaN full-bridge prototype with a fabricated LiNbO<sub>3</sub> transformer, built with the Dynamic Microsystems Lab at UCF. It reaches 95.8% peak efficiency with zero-voltage switching in both bridges.</p></div>
+
+      <!-- Project 1 -->
+      <div class="topic">
+        <h3>Frequency-selective triple-active-bridge converter</h3>
+        <p>A 3 kW three-port prototype for a space station bus (160/120/28 V). Its L2C–LL network decouples the ports at 500 kHz and isolates a port at 350 kHz, with measured efficiencies of 96% and 95%.</p>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="topic">
+        <h3>Multi-MHz piezoelectric-transformer converter</h3>
+        <p>A 20 W, 1.83 MHz GaN full-bridge prototype with a fabricated LiNbO<sub>3</sub> transformer, built with the Dynamic Microsystems Lab at UCF. It reaches 95.8% peak efficiency with zero-voltage switching in both bridges.</p>
+      </div>
+
     </section>
+
+
+    <!-- ==================== PART 10: SKILLS ==================== -->
 
     <section id="skills">
       <h2>Skills</h2>
-      <div class="topic"><h3>Lab instruments</h3><p>OMICRON Bode 100, Keysight E4980A LCR meter, 4292A impedance analyzer, Tektronix MSO5 oscilloscope, Yokogawa WT1800E power analyzer</p></div>
-      <div class="topic"><h3>Simulation</h3><p>ANSYS Maxwell, PLECS, LTspice, PSIM, MATLAB/Simulink</p></div>
-      <div class="topic"><h3>Hardware</h3><p>Altium Designer, GaN converter prototyping, magnetics design and fabrication, SolidWorks</p></div>
-      <div class="topic"><h3>Programming</h3><p>Python (NumPy, Pandas, Matplotlib, PyTorch, scikit-learn, OpenCV), embedded C (TI C2000)</p></div>
+
+      <!-- Lab instruments -->
+      <div class="topic">
+        <h3>Lab instruments</h3>
+        <p>OMICRON Bode 100, Keysight E4980A LCR meter, 4292A impedance analyzer, Tektronix MSO5 oscilloscope, Yokogawa WT1800E power analyzer</p>
+      </div>
+
+      <!-- Simulation -->
+      <div class="topic">
+        <h3>Simulation</h3>
+        <p>ANSYS Maxwell, PLECS, LTspice, PSIM, MATLAB/Simulink</p>
+      </div>
+
+      <!-- Hardware -->
+      <div class="topic">
+        <h3>Hardware</h3>
+        <p>Altium Designer, GaN converter prototyping, magnetics design and fabrication, SolidWorks</p>
+      </div>
+
+      <!-- Programming -->
+      <div class="topic">
+        <h3>Programming</h3>
+        <p>Python (NumPy, Pandas, Matplotlib, PyTorch, scikit-learn, OpenCV), embedded C (TI C2000)</p>
+      </div>
+
     </section>
 
-    <section id="Lab Building Experiences">
-      <h2>Lab Builiding Experiences</h2>
-      <div class="topic"><h3>Lab instruments</h3><p>OMICRON Bode 100, Keysight E4980A LCR meter, 4292A impedance analyzer, Tektronix MSO5 oscilloscope, Yokogawa WT1800E power analyzer</p></div>
+
+    <!-- ==================== PART 11: LAB BUILDING EXPERIENCE ====================
+         This text is the same as "Lab instruments" in PART 10.
+         Replace it with what you set up or built in the lab -->
+
+    <section id="lab-building">
+      <h2>Lab Building Experience</h2>
+
+      <!-- Item 1 -->
+      <div class="topic">
+        <h3>Lab instruments</h3>
+        <p>OMICRON Bode 100, Keysight E4980A LCR meter, 4292A impedance analyzer, Tektronix MSO5 oscilloscope, Yokogawa WT1800E power analyzer</p>
+      </div>
+
     </section>
-    <!-- GALLERY: hidden until you upload photos. Delete this line and the "END GALLERY" line to show it.
+
+
+    <!-- ==================== PART 12: GALLERY AND VIDEO ====================
+         Hidden for now. To show it, upload your photos, then delete
+         the two lines marked HIDE START and HIDE END -->
+
+    <!-- HIDE START
     <section id="gallery">
-  <h2>Gallery</h2>
-  <div class="gallery">
-    <figure>
-      <a href="lab1.jpg"><img src="lab1.jpg" alt="Describe the photo" loading="lazy"></a>
-      <figcaption>Caption for photo 1</figcaption>
-    </figure>
-    <figure>
-      <a href="lab2.jpg"><img src="lab2.jpg" alt="Describe the photo" loading="lazy"></a>
-      <figcaption>Caption for photo 2</figcaption>
-    </figure>
-  </div>
+      <h2>Gallery</h2>
 
-  <h2>Video</h2>
-  <iframe class="video" src="https://www.youtube.com/embed/VIDEO_ID" title="Video title" allowfullscreen></iframe>
-</section>
-    END GALLERY -->
+      <div class="gallery">
+
+        <figure>
+          <a href="lab1.jpg"><img src="lab1.jpg" alt="Describe the photo" loading="lazy"></a>
+          <figcaption>Caption for photo 1</figcaption>
+        </figure>
+
+        <figure>
+          <a href="lab2.jpg"><img src="lab2.jpg" alt="Describe the photo" loading="lazy"></a>
+          <figcaption>Caption for photo 2</figcaption>
+        </figure>
+
+      </div>
+
+      <h2>Video</h2>
+      <iframe class="video" src="https://www.youtube.com/embed/VIDEO_ID" title="Video title" allowfullscreen></iframe>
+
+    </section>
+    HIDE END -->
+
+
   </main>
+  <!-- END OF RIGHT COLUMN -->
+
+
 </div>
+
+
+<!-- ==================== PART 13: FOOTER ==================== -->
 
 <footer class="muted">© 2026 S M Saifullah Arman</footer>
 
+
+<!-- ==================== PART 14: DARK MODE BUTTON (DO NOT EDIT) ==================== -->
+
 <script>
-  const root = document.documentElement, btn = document.getElementById('theme');
+  const root = document.documentElement;
+  const btn = document.getElementById('theme');
+
   function setTheme(t) {
     root.dataset.theme = t;
     btn.textContent = t === 'dark' ? 'Light mode' : 'Dark mode';
     try { localStorage.setItem('theme', t); } catch (e) {}
   }
+
   let saved = null;
   try { saved = localStorage.getItem('theme'); } catch (e) {}
+
   setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
   btn.onclick = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
 </script>
+
+
 </body>
 </html>
